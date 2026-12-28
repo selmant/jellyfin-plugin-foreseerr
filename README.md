@@ -25,7 +25,7 @@ Report problems with the plugin here, and problems with Foreseerr itself in the 
 
 ## Versions
 
-The plugin version, `ReleaseVersion` in `Build.props` (currently `0.18.3-alpha.1`), follows the Foreseerr release it bundles, in `foreseerr.version` (currently `v0.18.3`). Each release bundles the plugin runtimes (`foreseerr-plugin-<platform>`, built for the `/Foreseerr` base path) published with that Foreseerr release. `plugin.channel` (now `stable`) sets the suffix:
+The plugin version, `ReleaseVersion` in `Build.props` (currently `0.19.0`), follows the Foreseerr release it bundles, in `foreseerr.version` (currently `v0.19.0`). Each release bundles the plugin runtimes (`foreseerr-plugin-<platform>`, built for the `/Foreseerr` base path) published with that Foreseerr release. `plugin.channel` (now `stable`) sets the suffix:
 
 | `plugin.channel`    | New Foreseerr `vX.Y.Z` | Plugin-only release, same Foreseerr |
 | ------------------- | ---------------------- | ----------------------------------- |
