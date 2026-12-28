@@ -102,7 +102,7 @@ EOF
     echo "## Upgrade notes"
     echo
     echo "- The Linux server needs glibc, so Alpine-based Jellyfin images cannot run it, and NixOS needs \`programs.nix-ld.enable = true;\`."
-    echo "- Back up Jellyfin's plugin configuration before updating."
+    echo "- Back up the Foreseerr database and Jellyfin plugin configuration before updating. Restore both from the same backup if you roll back after a database migration."
     echo
     echo "Foreseerr release notes: https://github.com/selmant/foreseerr/blob/$tag/docs/release-notes-$base.md"
     echo

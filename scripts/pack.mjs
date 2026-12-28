@@ -88,7 +88,7 @@ const manifest = [
         version,
         targetAbi,
         timestamp,
-        changelog: `Foreseerr for Jellyfin ${release} (Foreseerr ${foreseerr}) for Jellyfin ${abi}. Alpha: anything can change and there is no backward compatibility between versions. Release notes: ${repo}/releases/tag/${tag}`,
+        changelog: `Foreseerr for Jellyfin ${release} (Foreseerr ${foreseerr}) for Jellyfin ${abi}. Back up your database and plugin configuration before updating. Release notes: ${repo}/releases/tag/${tag}`,
         sourceUrl: `${repo}/releases/download/${tag}/foreseerr-jellyfin-${abi}.zip`,
         // Jellyfin's repository format requires MD5. SHA-256 is supplied alongside it.
         checksum: createHash('md5').update(bytes).digest('hex'),

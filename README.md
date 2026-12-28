@@ -4,8 +4,8 @@
 
 # Foreseerr for Jellyfin
 
-> [!WARNING]
-> **Alpha, in active development.** Anything can change between releases: settings, data, URLs, and behavior. There is **no backward compatibility** between plugin versions, and no upgrade path is promised. If an update misbehaves, uninstall the plugin, delete `plugins/configurations/Foreseerr` in Jellyfin's data folder, and install again.
+> [!IMPORTANT]
+> Back up your Foreseerr database and Jellyfin plugin configuration before updating. To roll back after a database migration, restore the matching backup.
 
 A third-party Jellyfin plugin that runs [Foreseerr](https://github.com/selmant/foreseerr) (requests, discovery, and a release calendar, built on Seerr) inside Jellyfin. It starts a bundled Foreseerr server on `127.0.0.1`, serves it at `<Jellyfin>/Foreseerr/`, and signs users in with their Jellyfin account.
 
@@ -25,7 +25,7 @@ Report problems with the plugin here, and problems with Foreseerr itself in the 
 
 ## Versions
 
-The plugin version, `ReleaseVersion` in `Build.props` (currently `0.18.3-alpha.1`), follows the Foreseerr release it bundles, in `foreseerr.version` (currently `v0.18.3`). Each release bundles the plugin runtimes (`foreseerr-plugin-<platform>`, built for the `/Foreseerr` base path) published with that Foreseerr release. `plugin.channel` (now `alpha`) sets the suffix:
+The plugin version, `ReleaseVersion` in `Build.props` (currently `0.18.3-alpha.1`), follows the Foreseerr release it bundles, in `foreseerr.version` (currently `v0.18.3`). Each release bundles the plugin runtimes (`foreseerr-plugin-<platform>`, built for the `/Foreseerr` base path) published with that Foreseerr release. `plugin.channel` (now `stable`) sets the suffix:
 
 | `plugin.channel`    | New Foreseerr `vX.Y.Z` | Plugin-only release, same Foreseerr |
 | ------------------- | ---------------------- | ----------------------------------- |
@@ -199,7 +199,7 @@ All under `<base>/ForeseerrPlugin/`:
 - WebSocket upgrades are not proxied. Foreseerr does not use them.
 - On Windows, Foreseerr is killed rather than stopped gracefully when Jellyfin stops or restarts it.
 
-## Known issues (alpha)
+## Known issues
 
 - The first start downloads the anime mapping packs and writes them in one database transaction. Foreseerr can stop answering for a minute or two while that runs, and again when a pack changes upstream. This affects every Foreseerr install, not only the plugin.
 
@@ -209,7 +209,7 @@ A new stable Foreseerr release is released here automatically. Foreseerr's relea
 
 A plugin-only release, or a Foreseerr release done by hand:
 
-1. Run `scripts/next-release.sh v<X.Y.Z>` with the Foreseerr tag in `foreseerr.version` (or a newer one). It sets `ReleaseVersion`, `foreseerr.version` and the README, and writes `release-notes/<version>.md`. For a plugin-only release, replace the notes' TODO line with the changes; the release refuses notes with a TODO. To leave alpha, set `plugin.channel` first.
+1. Run `scripts/next-release.sh v<X.Y.Z>` with the Foreseerr tag in `foreseerr.version` (or a newer one). It sets `ReleaseVersion`, `foreseerr.version` and the README, and writes `release-notes/<version>.md`. For a plugin-only release, replace the notes' TODO line with the changes; the release refuses notes with a TODO.
 2. Commit, tag the commit `v<version>` and push both.
 3. `.github/workflows/release.yml` checks that the tag matches `ReleaseVersion`, runs the tests, downloads the Foreseerr runtimes, builds and proves both ABIs, and publishes the GitHub release (a prerelease for `-alpha`, `-beta`, and `-rc` versions) titled `Foreseerr for Jellyfin <version> (Foreseerr <version>)`.
 4. It then runs `.github/workflows/pages.yml`, which rebuilds the repository manifest from every release, and waits until `https://selmant.github.io/jellyfin-plugin-foreseerr/manifest.json` lists the new version.
